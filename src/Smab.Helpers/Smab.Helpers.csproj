@@ -15,7 +15,7 @@
 	<PropertyGroup>
 		<PackageReleaseNotes>.NET 11.0</PackageReleaseNotes>
 		<VersionPrefix>1.11.1</VersionPrefix>
-		<Preview>rc1</Preview>
+		<Preview>rc3</Preview>
 		<VersionSuffix Condition="'$(Preview)' != '' And '$(BUILD_BUILDNUMBER)' == ''">$(Preview).$([System.DateTime]::get_Now().get_Year())$([System.DateTime]::get_Now().get_Month().ToString("D2"))$([System.DateTime]::get_Now().get_Day().ToString("D2"))-$([System.DateTime]::get_Now().get_Hour().ToString("D2"))$([System.DateTime]::get_Now().get_Minute().ToString("D2"))</VersionSuffix>
 		<VersionSuffix Condition="'$(Preview)' != '' And '$(BUILD_BUILDNUMBER)' != ''">$(Preview).$(BUILD_BUILDNUMBER)</VersionSuffix>
 	</PropertyGroup>
