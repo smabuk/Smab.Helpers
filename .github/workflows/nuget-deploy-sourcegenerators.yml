@@ -9,8 +9,8 @@ env:
   package_name: Smab.Helpers.IParsableSourceGenerator
   csproj: src/Smab.Helpers.IParsableSourceGenerator/Smab.Helpers.IParsableSourceGenerator.csproj
   config: Release
-  # dotnet_core_version: 11.0.*
-  dotnet_core_version: 11.0.100-rc.3.26522.148
+  dotnet_core_version: 11.0.*
+  # dotnet_core_version: 11.0.100-rc.3.26522.148
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
 
