@@ -9,6 +9,14 @@ public static partial class ArrayHelpers {
 		/// <returns>An enumerable of Cell objects, where each object contains the coordinates and value.</returns>
 		public IEnumerable<Cell<T>> ForEachCell()
 			=> grid.Indexes().Select(ix => new Cell<T>(ix.X, ix.Y, grid[ix.X, ix.Y]));
+
+		/// <summary>
+		/// Returns the cells that satisfy the specified predicate.
+		/// </summary>
+		/// <param name="predicate">A function that determines whether a cell is included.</param>
+		/// <returns>An enumerable containing the matching cells.</returns>
+		public IEnumerable<Cell<T>> ForEachCell(Func<Cell<T>, bool> predicate)
+			=> grid.Indexes().Select(ix => new Cell<T>(ix.X, ix.Y, grid[ix.X, ix.Y])).Where(predicate);
 	}
 
 	extension<T>(T[,] array) {
@@ -24,6 +32,14 @@ public static partial class ArrayHelpers {
 		/// coordinates of a cell and its corresponding value in the array.</returns>
 		public IEnumerable<Cell<T>> ForEachCell()
 			=> array.Indexes().Select(ix => new Cell<T>(ix.X, ix.Y, array[ix.X, ix.Y]));
+
+		/// <summary>
+		/// Returns the cells that match the specified predicate.
+		/// </summary>
+		/// <param name="predicate">A function that determines whether a cell should be included.</param>
+		/// <returns>An enumerable collection of matching cells.</returns>
+		public IEnumerable<Cell<T>> ForEachCell(Func<Cell<T>, bool> predicate)
+			=> array.Indexes().Select(ix => new Cell<T>(ix.X, ix.Y, array[ix.X, ix.Y])).Where(predicate);
 
 		[Obsolete("Use ForEachCell instead", false)]
 		public IEnumerable<Cell<T>> WalkWithValues() {

@@ -292,6 +292,22 @@ public class GridTests {
 	}
 
 	[Fact]
+	public void ForEachCell_ShouldReturnCellsMatchingPredicate() {
+		Grid<int> grid = new(2, 2) {
+			[0, 0] = 1,
+			[1, 0] = 2,
+			[0, 1] = 3,
+			[1, 1] = 4
+		};
+
+		List<Cell<int>> cells = [.. grid.ForEachCell(c => c.Value % 2 == 0)];
+
+		cells.Count.ShouldBe(2);
+		cells[0].ShouldBe(new Cell<int>(1, 0, 2));
+		cells[1].ShouldBe(new Cell<int>(1, 1, 4));
+	}
+
+	[Fact]
 	public void Copy_ShouldCreateShallowCopy() {
 		Grid<int> original = new(2, 2) {
 			[0, 0] = 1,
