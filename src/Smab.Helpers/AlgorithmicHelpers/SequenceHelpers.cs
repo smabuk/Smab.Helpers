@@ -9,17 +9,42 @@ public static class SequenceHelpers {
 	/// <param name="count">The number of sequential integers to generate</param>
 	/// <param name="startAtZero">Start the sequence with the value 0</param>
 	/// <returns>An IEnumerable<Int32> in C# or IEnumerable(Of Int32) in Visual Basic that contains a range of sequential triangular numbers.</returns>
-	public static IEnumerable<int> TriangularNumbers(int count, bool startAtZero = false) {
+	public static IEnumerable<T> TriangularNumbers<T>(int count, bool startAtZero = false) where T : INumber<T> {
 		if (startAtZero) {
-			yield return 0;
+			yield return T.Zero;
 			count--;
 		}
 		for (int n = 1; n <= count; n++) {
-			yield return TriangularNumber(n);
+			yield return TriangularNumber<T>(n);
 		}
 		;
 	}
+
+	/// <summary>
+	/// Returns a sequence of triangular numbers.
+	/// </summary>
+	/// <param name="count">The number of triangular numbers to return.</param>
+	/// <param name="startAtZero">Whether the sequence starts with zero or one.</param>
+	/// <returns>An <see cref="IEnumerable{T}"/> containing the requested triangular numbers.</returns>
+	public static IEnumerable<int> TriangularNumbers(int count, bool startAtZero = false)
+		=> TriangularNumbers<int>(count, startAtZero);
+
+	/// <summary>
+	/// Returns the triangular number for the specified integer.
+	/// </summary>
+	/// <typeparam name="T">The numeric type used for the result.</typeparam>
+	/// <param name="n">The integer whose triangular number is calculated.</param>
+	/// <returns>The sum of all integers from 1 through <paramref name="n"/>.</returns>
+	public static T TriangularNumber<T>(int n) where T : INumber<T>
+			=> (T.CreateChecked(1) + T.CreateChecked(n)) * T.CreateChecked(n) / T.CreateChecked(2);
+
+	/// <summary>
+	/// Calculates the triangular number for a specified position.
+	/// </summary>
+	/// <param name="n">The position in the sequence.</param>
+	/// <returns>The sum of all integers from 1 through n.</returns>
 	public static int TriangularNumber(int n) => (1 + n) * n / 2;
+
 
 	//public static int TriangularNumber(int n) =>
 	//	n switch {
