@@ -21,6 +21,34 @@ public static class SequenceHelpers {
 	}
 
 	/// <summary>
+	/// Produces triangular numbers while a predicate is satisfied.
+	/// </summary>
+	/// <typeparam name="T">The numeric type.</typeparam>
+	/// <param name="predicate">Determines whether the next triangular number is included.</param>
+	/// <param name="startAtZero">Whether to include zero before the positive triangular numbers.</param>
+	/// <returns>The sequence of triangular numbers satisfying the predicate.</returns>
+	public static IEnumerable<T> TriangularNumbersWhile<T>(Predicate<T> predicate, bool startAtZero = false) where T : INumber<T> {
+		if (startAtZero) {
+			yield return T.Zero;
+		}
+
+		int n = 1;
+		while (true) {
+			T triangularNumber = TriangularNumber<T>(n++);
+
+			if (!predicate(triangularNumber)) {
+				break;
+			}
+
+			yield return triangularNumber;
+		}
+	}
+
+	public static IEnumerable<T> TriangularNumbersUntil<T>(Predicate<T> until, bool startAtZero = false) where T : INumber<T> {
+		return TriangularNumbersWhile<T>(n => !until(n), startAtZero);
+	}
+
+	/// <summary>
 	/// Returns a sequence of triangular numbers.
 	/// </summary>
 	/// <param name="count">The number of triangular numbers to return.</param>
