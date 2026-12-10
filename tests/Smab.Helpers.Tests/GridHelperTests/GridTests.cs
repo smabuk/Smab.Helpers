@@ -35,6 +35,42 @@ public class GridTests {
 	}
 
 	[Fact]
+	public void GetCell_WithCoordinates_ShouldReturnCorrectCell() {
+		Grid<string> grid = new(3, 3);
+		grid[1, 2] = "test";
+
+		Cell<string> result = grid.GetCell(1, 2);
+
+		result.X.ShouldBe(1);
+		result.Y.ShouldBe(2);
+		result.Value.ShouldBe("test");
+	}
+
+	[Fact]
+	public void GetCell_WithTuple_ShouldReturnCorrectCell() {
+		Grid<string> grid = new(3, 3);
+		grid[1, 2] = "test";
+
+		Cell<string> result = grid.GetCell((1, 2));
+
+		result.X.ShouldBe(1);
+		result.Y.ShouldBe(2);
+		result.Value.ShouldBe("test");
+	}
+
+	[Fact]
+	public void GetCell_WithPoint_ShouldReturnCorrectCell() {
+		Grid<string> grid = new(3, 3);
+		grid[1, 2] = "test";
+
+		Cell<string> result = grid.GetCell(new Point(1, 2));
+
+		result.X.ShouldBe(1);
+		result.Y.ShouldBe(2);
+		result.Value.ShouldBe("test");
+	}
+
+	[Fact]
 	public void GetValue_WithCoordinates_ShouldReturnCorrectValue() {
 		Grid<string> grid = new(3, 3);
 		grid[1, 2] = "test";
