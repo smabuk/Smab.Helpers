@@ -1,12 +1,24 @@
 ﻿namespace Smab.Helpers.Tests.GridHelperTests;
 
 public class GridTests {
+	record TestGrid(int ColsCount, int RowsCount) : Grid<int>(ColsCount, RowsCount) {
+		public TestGrid() : this(0, 0) { }
+	}
+
 	[Fact]
 	public void Constructor_ShouldCreateGridWithSpecifiedDimensions() {
 		Grid<int> grid = new(3, 4);
 
 		grid.ColsCount.ShouldBe(3);
 		grid.RowsCount.ShouldBe(4);
+
+		TestGrid testGrid = new();
+		testGrid.ColsCount.ShouldBe(0);
+		testGrid.RowsCount.ShouldBe(0);
+
+		testGrid = grid.Copy<int, TestGrid>();
+		testGrid.ColsCount.ShouldBe(3);
+		testGrid.RowsCount.ShouldBe(4);
 	}
 
 	[Fact]

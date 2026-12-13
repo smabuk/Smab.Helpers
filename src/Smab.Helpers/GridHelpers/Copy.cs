@@ -16,6 +16,23 @@ public static partial class ArrayHelpers {
 		}
 	}
 
+	extension<T, TDestination>(Grid<T> grid) where TDestination : Grid<T>, new() {
+		/// <summary>
+		/// Copies from the current grid to a new instance of the specified grid type.
+		/// </summary>
+		/// <remarks>
+		/// Modifications to the returned grid do not affect the original grid, and vice versa. However, if the grid contains
+		/// reference types, the references themselves are copied, not the objects they refer to.
+		/// </remarks>
+		/// <returns>A new grid of type TDestination containing the same elements as the original grid.</returns>
+		public TDestination Copy() {
+			return new TDestination() with {
+				ColsCount = grid.ColsCount,
+				RowsCount = grid.RowsCount,
+				InternalCells = grid.InternalCells.Copy() };
+		}
+	}
+
 	extension<T>(T[,] array) {
 		/// <summary>
 		/// Creates a shallow copy of the underlying two-dimensional array.

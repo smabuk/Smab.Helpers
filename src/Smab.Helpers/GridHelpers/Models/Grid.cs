@@ -11,6 +11,7 @@ public record Grid<T>(int ColsCount, int RowsCount) : IEnumerable<T> {
 
 	internal T[,] InternalCells { get; set; } = new T[ColsCount, RowsCount];
 
+	public Grid() : this(0, 0) { }
 	public IEnumerator<T> GetEnumerator() {
 		foreach (T value in InternalCells) {
 			yield return value;
